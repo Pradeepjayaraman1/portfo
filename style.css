@@ -1,0 +1,783 @@
+/* Global Styles */
+:root {
+    --primary-color: #8a2be2; /* Blue Violet (Lavender-like) */
+    --secondary-color: #e0b0ff; /* Light Lavender */
+    --dark-color: #3a1a5b; /* Dark Purple */
+    --light-color: #f0e6fa; /* Very Light Lavender */
+    --white-color: #ffffff;
+    --text-color: #333;
+    --font-family-body: 'Poppins', sans-serif;
+    --font-family-headings: 'Playfair Display', serif;
+    --section-bg-light: #f9f0ff; /* Lighter lavender for even sections */
+    --section-bg-dark: #f0e6fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-body);
+    line-height: 1.6;
+    color: var(--dark-color); /* Changed to dark-color for better contrast */
+    background-color: var(--light-color); /* Light lavender background */
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 10px;
+    color: var(--dark-color);
+    line-height: 1.2;
+    font-family: var(--font-family-headings); /* Default for most headings */
+}
+
+p {
+    margin: 8px 0; /* Slightly reduced margin */
+    line-height: 1.7; /* Slightly increased line height for readability */
+    font-family: var(--font-family-body);
+    color: var(--text-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: var(--white-color);
+}
+
+.primary-btn:hover {
+    background: #6a0dad;
+    text-decoration: none;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--white-color);
+    border: 2px solid var(--white-color);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+}
+
+/* Header */
+#main-header {
+    background-color: var(--white-color); /* White background for header */
+    color: var(--text-color);
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#main-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo {
+    font-family: var(--font-family-headings);
+    font-size: 2.1rem; /* Further decreased for single line and compactness */
+    font-weight: 700;
+    color: var(--dark-color);
+    text-transform: capitalize;
+    letter-spacing: 0px; /* Reduced letter spacing to ensure single line */
+    margin-bottom: 0; /* Ensures no extra space below */
+}
+
+.contact-info-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.contact-info-header span {
+    display: flex;
+    align-items: center;
+}
+
+.contact-info-header img.icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    filter: invert(20%); /* Adjust icon filter for dark background */
+}
+
+.contact-info-header a {
+    color: #666;
+    text-decoration: none;
+}
+
+.contact-info-header a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: var(--dark-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.get-started-btn {
+    background: var(--primary-color);
+    color: var(--white-color);
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.get-started-btn:hover {
+    background: #6a0dad;
+}
+
+/* Burger Menu (for mobile) */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--dark-color);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero Section */
+#hero {
+    background: linear-gradient(135deg, #8a2be2 0%, #6a0dad 100%); /* Lavender gradient */
+    height: 100vh; /* Revert to 100vh since top banner is gone */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    color: var(--white-color);
+    padding-left: 10%;
+}
+
+.hero-content h1 {
+    font-family: var(--font-family-headings);
+    font-size: 5.5rem; /* Slightly decreased */
+    margin-bottom: 15px;
+    color: var(--white-color);
+    text-transform: capitalize; /* Capitalize for Playfair Display */
+    letter-spacing: 1px;
+}
+
+.hero-content h2 {
+    font-family: var(--font-family-body);
+    font-size: 2.8rem; /* Decreased font size */
+    margin-bottom: 15px;
+    color: var(--white-color);
+    font-weight: 600; /* Bolder for vibrancy */
+}
+
+.hero-content h3 {
+    font-family: var(--font-family-body);
+    font-size: 2rem; /* Kept as is for hero */
+    margin-bottom: 30px;
+    color: var(--white-color);
+    font-weight: 400;
+}
+
+.hero-content p {
+    font-size: 1.3rem; /* Increased for readability */
+    max-width: 700px; /* Adjusted max-width */
+    margin-bottom: 35px;
+    font-family: var(--font-family-body);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* General Section Styling */
+section {
+    padding: 60px 0;
+    background-color: var(--white-color);
+}
+
+section:nth-of-type(even) {
+    background-color: var(--section-bg-light);
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem; /* Slightly decreased */
+    margin-bottom: 50px; /* Increased margin for more separation */
+    color: var(--dark-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid var(--primary-color); /* Thicker border for vibrancy */
+    display: inline-block;
+    padding-bottom: 10px;
+    font-family: var(--font-family-headings);
+}
+
+/* CAREER OBJECTIVE */
+#career-objective {
+    text-align: center;
+    padding: 100px 0; /* Increased padding */
+}
+
+#career-objective p {
+    max-width: 900px; /* Increased max-width for better flow */
+    margin: 0 auto;
+    font-size: 1.2rem; /* Slightly larger for readability */
+    line-height: 1.8; /* Increased line-height for better readability */
+    color: var(--dark-color); /* Ensure good contrast */
+}
+
+/* EDUCATION */
+#education {
+    padding: 60px 0;
+}
+
+.education-item {
+    background-color: var(--white-color);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.education-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-family: var(--font-family-headings);
+}
+
+.education-item p {
+    font-style: normal;
+    color: var(--text-color);
+    margin-bottom: 8px; /* Consistent margin */
+    font-family: var(--font-family-body);
+    font-size: 1rem; /* Reduced slightly */
+}
+
+.education-item ul {
+    list-style: disc inside;
+    margin-left: 20px;
+    color: var(--dark-color); /* Darker for better contrast */
+    font-family: var(--font-family-body);
+}
+
+.education-item ul li {
+    margin-bottom: 5px;
+}
+
+.education-date {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-weight: 500;
+    color: #777; /* Keep as is or adjust to a grey from theme if defined */
+    font-size: 0.9rem; /* Slightly decreased */
+    font-family: var(--font-family-body);
+}
+
+/* SKILLS SECTION */
+#skills-section {
+    padding: 60px 0;
+}
+
+#skills-section .skills-category {
+    background-color: var(--white-color);
+    border: 1px solid var(--secondary-color); /* Lighter border for consistency */
+    border-radius: 10px; /* Slightly more rounded corners */
+    padding: 30px; /* Increased padding */
+    margin-bottom: 30px; /* Increased margin */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* More pronounced shadow */
+    transition: transform 0.3s ease; /* Add hover effect */
+}
+
+#skills-section .skills-category:hover {
+    transform: translateY(-5px);
+}
+
+#skills-section .skills-category h3 {
+    color: var(--primary-color); /* Use primary color for headings */
+    margin-bottom: 15px; /* Increased margin */
+    font-size: 1.6rem; /* Slightly decreased */
+    font-family: var(--font-family-headings);
+}
+
+#skills-section .skills-category p {
+    font-style: normal; /* Remove italic */
+    color: var(--text-color);
+    margin-bottom: 12px; /* Adjusted for better spacing */
+    font-size: 1rem; /* Reduced slightly */
+}
+
+/* Styles for skill categories with levels */
+.skill-list-with-level {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skill-item-level {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--secondary-color); /* Subtle separator */
+}
+
+.skill-item-level:last-child {
+    border-bottom: none;
+}
+
+.skill-item-level span:first-child {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.skill-level {
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.skill-level.advanced {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.skill-level.intermediate {
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+}
+
+/* Existing skill tags styling (for Java Full Stack & Web Technologies) */
+#skills-section .skills-category ul {
+    list-style: none;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Spacing between skill items */
+    margin-top: 15px;
+}
+
+#skills-section .skills-category ul li {
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    transition: background-color 0.3s ease;
+}
+
+#skills-section .skills-category ul li:hover {
+    background-color: var(--primary-color); /* Darker on hover */
+    color: var(--white-color);
+}
+
+/* PROJECTS SECTION */
+#projects-section {
+    padding: 60px 0;
+}
+
+#projects-section .project-item {
+    background-color: var(--white-color);
+    border: 1px solid var(--secondary-color); /* Consistent border style */
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+#projects-section .project-item:hover {
+    transform: translateY(-5px);
+}
+
+#projects-section .project-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+    font-family: var(--font-family-headings);
+}
+
+#projects-section .project-item h3 .project-date {
+    font-weight: normal;
+    font-size: 0.8em;
+    color: #777;
+    position: absolute;
+    right: 30px;
+    top: 30px;
+}
+
+#projects-section .project-item em {
+    font-style: normal;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 12px; /* Adjusted for better spacing */
+    font-size: 1rem; /* Reduced slightly */
+}
+
+#projects-section .project-item ul {
+    list-style: disc inside;
+    margin-left: 20px;
+    color: #444;
+}
+
+#projects-section .project-item ul li {
+    margin-bottom: 5px;
+    color: var(--dark-color);
+}
+
+#projects-section .project-item ul li strong {
+    color: var(--primary-color);
+}
+
+/* CERTIFICATIONS */
+#certifications {
+    padding: 60px 0;
+}
+
+#certifications ul {
+    list-style: disc inside;
+    margin: 0 auto;
+    max-width: 800px;
+    text-align: left;
+    color: var(--dark-color);
+    font-family: var(--font-family-body);
+}
+
+#certifications ul li {
+    margin-bottom: 8px; /* Slightly more space */
+    font-size: 1rem; /* Slightly decreased */
+}
+
+/* PROFILE */
+#profile {
+    padding: 60px 0;
+}
+
+#profile ul {
+    list-style: disc inside;
+    margin: 0 auto;
+    max-width: 800px;
+    text-align: left;
+    color: var(--dark-color);
+    font-family: var(--font-family-body);
+}
+
+#profile ul li {
+    margin-bottom: 8px;
+    font-size: 1rem; /* Slightly decreased */
+}
+
+#profile ul li strong {
+    color: var(--primary-color);
+}
+
+/* Contact Section */
+#contact {
+    padding: 80px 0; /* Consistent padding */
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    text-align: center;
+}
+
+#contact h2 {
+    font-size: 2.5rem; /* Slightly decreased */
+    margin-bottom: 30px;
+    color: var(--white-color);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 15px;
+    border-radius: 5px;
+    border: none;
+    background-color: #495057;
+    color: var(--white-color);
+}
+
+.contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: #ced4da;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.social-links a {
+    color: var(--white-color);
+    margin: 0 10px;
+    font-size: 1.1rem;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: var(--white-color);
+    text-align: center;
+    padding: 25px 0; /* Slightly more padding */
+    font-family: var(--font-family-body);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.85rem; /* Slightly decreased */
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    #main-header nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-left {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .contact-info-header {
+        display: none; /* Hide detailed contact info on smaller screens initially */
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--white-color);
+        position: static;
+        top: auto;
+        left: auto;
+        text-align: left;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-links.nav-active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+        padding-left: 20px;
+    }
+
+    .nav-links a {
+        color: var(--dark-color);
+    }
+
+    .get-started-btn {
+        display: none; /* Hide on mobile */
+    }
+
+    .burger {
+        display: block;
+        order: 1;
+    }
+
+    #hero {
+        padding-left: 5%;
+        height: 90vh; /* Adjust for mobile if needed, but 90vh is a good starting point without the banner */
+        justify-content: center;
+        text-align: center;
+        padding-right: 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+    .hero-content h2 {
+        font-size: 2.2rem; /* Slightly decreased */
+    }
+    
+    .hero-content h3 {
+        font-size: 1.4rem; /* Kept as is for hero */
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        max-width: 90%;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #career-objective, #education, #skills-section, #projects-section, #certifications, #profile, #contact {
+        padding: 50px 0;
+    }
+
+    section h2 {
+        font-size: 1.8rem; /* Slightly decreased */
+        margin-bottom: 30px;
+    }
+
+    .education-date {
+        position: static;
+        display: block;
+        margin-top: 10px;
+        text-align: right;
+    }
+
+    #skills-section .skills-category h3 {
+        font-size: 1.4rem; /* Adjusted for smaller screens */
+    }
+
+    #skills-section .skills-category p {
+        font-size: 0.9rem;
+    }
+
+    #skills-section .skills-category ul {
+        gap: 8px;
+    }
+
+    #skills-section .skills-category ul li,
+    .skill-item-level span:first-child {
+        font-size: 0.85rem;
+        padding: 6px 12px; /* Adjust padding for tags */
+    }
+
+    .skill-level {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+    }
+
+    #projects-section .project-item h3 .project-date {
+        position: static;
+        display: block;
+        text-align: right;
+        margin-top: 5px;
+    }
+
+    #certifications ul, #profile ul {
+        padding: 0 20px;
+    }
+
+    .contact-form {
+        margin: 0 auto 20px auto;
+    }
+}
+
+@media (max-width: 500px) {
+    
+    .hero-content h1 {
+        font-size: 3.8rem;
+    }
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    .hero-content h3 {
+        font-size: 1.4rem;
+    }
+    section h2 {
+        font-size: 2rem;
+    }
+}
